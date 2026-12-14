@@ -1,5 +1,3 @@
-
-
 import 'package:dio/dio.dart';
 
 class ApiResponse {
@@ -12,11 +10,10 @@ class ApiResponse {
   ApiResponse({this.response, this.message});
 
   ApiResponse.withError(ApiResponse responseValue)
-      : response = responseValue.response,
-        message = responseValue.message;
-
+    : response = responseValue.response,
+      message = responseValue.message;
 
   ApiResponse.withSuccess(Response responseValue)
-      : response = responseValue,
-        message = responseValue.data["message"];
+    : response = responseValue,
+      message = responseValue.data["message"];
 }

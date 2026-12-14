@@ -1,16 +1,13 @@
-
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SharedPreferencesClass {
-
-
-
-  static Future<void> setValue(String key,String? value) async{
+  static Future<void> setValue(String key, String? value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(key, value!);
   }
+
   static Future<String?> getValue(String key) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     try {
@@ -34,15 +31,13 @@ class SharedPreferencesClass {
       return null;
     }
   }
-  static Future<void> setBoolValue(String key,bool? value) async{
+
+  static Future<void> setBoolValue(String key, bool? value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setBool(key, value!);
   }
 
-
-
-
-  static Future<void> setRemoteModeType(String key,int? value) async{
+  static Future<void> setRemoteModeType(String key, int? value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setInt(key, value!);
   }
@@ -57,7 +52,7 @@ class SharedPreferencesClass {
     }
   }
 
-  static Future<void> setLanguageIntValue(String key,int? value) async{
+  static Future<void> setLanguageIntValue(String key, int? value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setInt(key, value!);
   }
@@ -114,12 +109,10 @@ class SharedPreferencesClass {
     }
   }
 
-  static Future<void> setIntValue(String key,int? value) async{
+  static Future<void> setIntValue(String key, int? value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setInt(key, value!);
   }
-
-
 
   static Future<int?> getIntValue(String key) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -131,14 +124,15 @@ class SharedPreferencesClass {
     }
   }
 
-
-
   static Future<void> deleteKey(String key) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.remove(key);
   }
 
-  static Future<void> storeLocalData({required String? key,required String? value}) async {
+  static Future<void> storeLocalData({
+    required String? key,
+    required String? value,
+  }) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString(key!, value!);
   }

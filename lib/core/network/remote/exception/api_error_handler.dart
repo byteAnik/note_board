@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:notic_board_app/core/base_response/api_response.dart';
 
 class ApiErrorHandler {
-
   static ApiResponse getErrorResponse({
     required dynamic error,
     bool isBinaryResponse = false,
@@ -38,7 +37,8 @@ class ApiErrorHandler {
             errorDescription = "Receive timeout in connection with server";
             break;
           case DioExceptionType.unknown:
-            errorDescription = "Failed to connect. Please check your internet connection.";
+            errorDescription =
+                "Failed to connect. Please check your internet connection.";
             break;
           case DioExceptionType.badResponse:
             if (error.response != null) {
@@ -53,7 +53,6 @@ class ApiErrorHandler {
                     print("401 Error Description: $errorDescription");
                   }
                   break;
-
 
                 case 404:
                   errorDescription = "No data found";
@@ -78,7 +77,6 @@ class ApiErrorHandler {
                 default:
                   errorDescription = "Something went wrong";
                   break;
-
               }
             } else {
               errorDescription = "Invalid server response";
@@ -89,17 +87,11 @@ class ApiErrorHandler {
             break;
         }
 
-        return ApiResponse(
-          response: error.response,
-          message: errorDescription,
-        );
+        return ApiResponse(response: error.response, message: errorDescription);
       }
     }
 
-    return ApiResponse(
-      response: null,
-      message: errorDescription,
-    );
+    return ApiResponse(response: null, message: errorDescription);
   }
 
   static String getErrorMessage(dynamic data) {

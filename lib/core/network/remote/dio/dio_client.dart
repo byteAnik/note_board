@@ -1,5 +1,3 @@
-
-
 import 'dart:developer';
 import 'dart:io';
 
@@ -11,8 +9,7 @@ import 'package:notic_board_app/util/helper/sharepreference_class.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'logging_interceptor.dart';
 
-
-class DioClient{
+class DioClient {
   final String baseUrl;
   final LoggingInterceptor loggingInterceptor;
   final SharedPreferences sharedPreferences;
@@ -21,9 +18,12 @@ class DioClient{
   String? token;
   String? countryCode;
 
-
-  DioClient(this.baseUrl,Dio? dioC,{required this.loggingInterceptor,required this.sharedPreferences,}){
-
+  DioClient(
+    this.baseUrl,
+    Dio? dioC, {
+    required this.loggingInterceptor,
+    required this.sharedPreferences,
+  }) {
     dio = dioC ?? Dio();
     dio!
       ..options.baseUrl = baseUrl
@@ -37,21 +37,17 @@ class DioClient{
       };
     dio!.interceptors.add(loggingInterceptor);
     updateHeader();
-
   }
 
   Future<void> updateHeader() async {
     try {
-    
-
       String? token = await SharedPreferencesClass.getValue(AppConstants.token);
       if (kDebugMode) {
         log('==========Current Token: $token');
       }
-      
 
-      if(token != null) {
-        if(!token.startsWith('Bearer ')) {
+      if (token != null) {
+        if (!token.startsWith('Bearer ')) {
           token = 'Bearer $token';
         }
 
@@ -70,7 +66,7 @@ class DioClient{
       if (kDebugMode) {
         log("Updated Headers: ${dio?.options.headers}");
       }
-    } catch(e) {
+    } catch (e) {
       if (kDebugMode) {
         log('Header update error: $e');
       }
@@ -78,10 +74,13 @@ class DioClient{
     }
   }
 
-
-  Future<Response> get(String uri, {Map<String, dynamic>? queryParameters, Options? options,
+  Future<Response> get(
+    String uri, {
+    Map<String, dynamic>? queryParameters,
+    Options? options,
     CancelToken? cancelToken,
-    ProgressCallback? onReceiveProgress,}) async {
+    ProgressCallback? onReceiveProgress,
+  }) async {
     try {
       await updateHeader();
       var response = await dio!.get(
@@ -101,8 +100,8 @@ class DioClient{
     }
   }
 
-
-  Future<Response> post(String uri, {
+  Future<Response> post(
+    String uri, {
     data,
     Map<String, dynamic>? queryParameters,
     Options? options,
@@ -132,8 +131,8 @@ class DioClient{
     }
   }
 
-
-  Future<Response> put(String uri, {
+  Future<Response> put(
+    String uri, {
     data,
     Map<String, dynamic>? queryParameters,
     Options? options,
@@ -160,7 +159,8 @@ class DioClient{
     }
   }
 
-  Future<Response> patch(String uri, {
+  Future<Response> patch(
+    String uri, {
     data,
     Map<String, dynamic>? queryParameters,
     Options? options,
@@ -190,9 +190,8 @@ class DioClient{
     }
   }
 
-
-
-  Future<Response> delete(String uri, {
+  Future<Response> delete(
+    String uri, {
     data,
     Map<String, dynamic>? queryParameters,
     Options? options,
@@ -215,12 +214,11 @@ class DioClient{
     }
   }
 
-
-
-  Future<Response> postMultipart(String uri, {
+  Future<Response> postMultipart(
+    String uri, {
     Map<String, dynamic>? data,
-    XFile? file,              // single file
-    List<XFile?>? files,      // multiple files
+    XFile? file, // single file
+    List<XFile?>? files, // multiple files
     String fileKey = 'file',
     Map<String, dynamic>? queryParameters,
     Options? options,
@@ -228,7 +226,9 @@ class DioClient{
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    debugPrint('apiCall ==> url=> $uri \nparams---> $queryParameters\nheader=> ${dio!.options.headers}');
+    debugPrint(
+      'apiCall ==> url=> $uri \nparams---> $queryParameters\nheader=> ${dio!.options.headers}',
+    );
 
     try {
       // Prepare formData
@@ -253,10 +253,7 @@ class DioClient{
           formData.files.add(
             MapEntry(
               "$fileKey[]",
-              MultipartFile.fromBytes(
-                await f!.readAsBytes(),
-                filename: f.name,
-              ),
+              MultipartFile.fromBytes(await f!.readAsBytes(), filename: f.name),
             ),
           );
         }
@@ -277,6 +274,4 @@ class DioClient{
       rethrow;
     }
   }
-
-
 }

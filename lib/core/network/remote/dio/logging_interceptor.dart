@@ -1,10 +1,7 @@
-
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-class LoggingInterceptor extends InterceptorsWrapper{
-
+class LoggingInterceptor extends InterceptorsWrapper {
   int maxCharactersPerLine = 200;
 
   @override
@@ -19,12 +16,13 @@ class LoggingInterceptor extends InterceptorsWrapper{
     return super.onRequest(options, handler);
   }
 
-
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
     // TODO: implement onResponse
     if (kDebugMode) {
-      print("<-- ${response.statusCode} ${response.requestOptions.method} ${response.requestOptions.path}");
+      print(
+        "<-- ${response.statusCode} ${response.requestOptions.method} ${response.requestOptions.path}",
+      );
     }
 
     String responseAsString = response.data.toString();
@@ -37,7 +35,9 @@ class LoggingInterceptor extends InterceptorsWrapper{
           endingIndex = responseAsString.length;
         }
         if (kDebugMode) {
-          print(responseAsString.substring(i * maxCharactersPerLine, endingIndex));
+          print(
+            responseAsString.substring(i * maxCharactersPerLine, endingIndex),
+          );
         }
       }
     } else {
@@ -53,12 +53,13 @@ class LoggingInterceptor extends InterceptorsWrapper{
     return super.onResponse(response, handler);
   }
 
-
   @override
   void onError(DioException? err, ErrorInterceptorHandler handler) {
     // TODO: implement onError
     if (kDebugMode) {
-      print("ERROR[${err!.response?.statusCode}] => PATH: ${err.requestOptions.path}");
+      print(
+        "ERROR[${err!.response?.statusCode}] => PATH: ${err.requestOptions.path}",
+      );
     }
     super.onError(err!, handler);
   }
