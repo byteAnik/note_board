@@ -32,3 +32,18 @@ Result: English and Bangla translations, light and dark themes, and the ⋮ menu
 > r model ta json to dart hobe fromjson to json format a
 
 Result: handwritten `fromJson` / `toJson`, Riverpod codegen, go_router, the data / domain / presentation folders, README, screenshots and commits.
+
+## 5. Analyzer error
+
+> The getter 'token' isn't defined for the type 'AppConstants'.
+> Try importing the library that defines 'token', correcting the name to the name of an existing getter, or defining a getter or field named 'token'.
+
+Result: the `token` storage key, removed by hand along with unused constants, was restored.
+
+## 6. Clean-up
+
+The assistant had suggested removing unused code and packages left over from another project.
+
+> ok koro
+
+Result: 14 unused files and 10 unused packages removed.

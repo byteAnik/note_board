@@ -85,7 +85,6 @@ A tap travels from the screen to the controller, then the repository, Dio and th
 - Bundle the fonts. They are downloaded on first use, so a first launch offline shows the system font.
 - Keep the current list on screen when a refresh fails, with a message, instead of showing the full error state.
 - Add widget tests for opening a notice, rollback and Retry. The current tests cover the controller, the model and the translations.
-- Remove the unused starter-template files and packages.
 
 ## Screenshots
 
