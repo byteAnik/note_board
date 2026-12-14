@@ -13,6 +13,14 @@ flutter pub get
 flutter run
 ```
 
+Build a release APK:
+
+```bash
+flutter build apk --release
+```
+
+The APK is saved as `build/app/outputs/flutter-apk/app-release.apk`. It is signed with the debug key, which is fine for testing but not for the Play Store.
+
 Generated files are committed. After changing a model or a provider, regenerate them:
 
 ```bash
@@ -28,17 +36,24 @@ flutter test
 
 ## How to see each state
 
-The debug switches are in the ⋮ menu at the top right.
+Each state appears only when it really happens. The app has no debug buttons.
 
 | State | How to trigger it |
 | --- | --- |
 | Loading | Start the app. The mock API takes 5 seconds to answer. |
-| Error | Turn off the internet and pull to refresh, or choose **Fail next load**. Retry works once you are back online. |
-| Empty | Choose **Show empty state**. Pull to refresh to bring the notices back. |
-| Save failed | Choose **Fail next save**, then open an unread notice or tap **Mark all read**. |
+| Error | Turn off the internet and pull to refresh. Retry works once you are back online. |
+| Save failed | Turn off the internet, then open an unread notice or tap **Mark all read**. |
+| Empty | In `mock_notice_api.dart`, comment out the two lines inside the `'notices'` list of the GET response, then hot restart. |
 | All caught up | Mark everything read and select the **Unread** filter. |
 
-The same menu switches between English and Bangla, and between light and dark mode.
+The debug switch from the brief is a run option. It makes the first load or the first save fail once, without turning off the internet:
+
+```bash
+flutter run --dart-define=FAIL_NEXT_LOAD=true
+flutter run --dart-define=FAIL_NEXT_SAVE=true
+```
+
+The ⋮ menu switches between English and Bangla, and between light and dark mode.
 
 ## Structure
 
@@ -102,6 +117,8 @@ Taken in Chrome at phone size (400 x 850).
 | --- | --- |
 | ![Bangla](docs/screenshots/9_bangla.png) | ![Bangla, dark](docs/screenshots/10_bangla_dark.png) |
 
-## AI usage
+## Screen recording
 
-The app was built with Claude Code. Every prompt is listed in order in [docs/AI_PROMPTS.md](docs/AI_PROMPTS.md).
+[Watch the 30-second demo](https://drive.google.com/file/d/1X5Xd2qhDv0oRWosMnk13f1eWhbh5Rcki/view?usp=sharing)
+
+
